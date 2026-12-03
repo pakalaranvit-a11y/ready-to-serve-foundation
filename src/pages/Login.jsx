@@ -1,27 +1,35 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
-import GoogleIcon from "@/components/GoogleIcon";
-import { Capacitor } from "@capacitor/core";
+import ProviderSignIn from "@/components/ProviderSignIn";
+import MfaFlow from "@/components/MfaFlow";
+import { MfaScreen } from "@/components/MfaParts";
+import { loginWithMfa } from "@/lib/authMfa";
+import { safeReturnTo } from "@/lib/authReturnTo";
 
 export default function Login() {
+  const returnTo = safeReturnTo();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [challenge, setChallenge] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setLoading(true);
     try {
-      await base44.auth.loginViaEmailPassword(email, password);
-      window.location.href = "/";
+      const result = await loginWithMfa(email, password);
+      if (result?.mfa_required) {
+        setChallenge(result);
+        return;
+      }
+      window.location.href = returnTo;
     } catch (err) {
       setError(err.message || "Invalid email or password");
     } finally {
@@ -29,9 +37,13 @@ export default function Login() {
     }
   };
 
-  const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", "/");
-  };
+  if (challenge) {
+    return (
+      <MfaScreen>
+        <MfaFlow challenge={challenge} returnTo={returnTo} />
+      </MfaScreen>
+    );
+  }
 
   return (
     <AuthLayout
@@ -47,28 +59,7 @@ export default function Login() {
         </>
       }
     >
-      {/* Google sign-in doesn't work inside the iOS app's web view */}
-      {!Capacitor.isNativePlatform() && (
-        <>
-          <Button
-            variant="outline"
-            className="w-full h-12 text-sm font-medium mb-6"
-            onClick={handleGoogle}
-          >
-            <GoogleIcon className="w-5 h-5 mr-2" />
-            Continue with Google
-          </Button>
-
-          <div className="relative mb-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-border" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-3 text-muted-foreground">or</span>
-            </div>
-          </div>
-        </>
-      )}
+      <ProviderSignIn returnTo={returnTo} />
 
       {error && (
         <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">

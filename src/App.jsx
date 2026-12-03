@@ -26,9 +26,10 @@ import Login from "@/pages/Login";
 import Register from "@/pages/Register";
 import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
+import Mfa from "@/pages/Mfa";
 import { usePushNotifications } from "@/lib/usePushNotifications";
 
-const HIDE_TABS = ["/login", "/register", "/forgot-password", "/reset-password"];
+const HIDE_TABS = ["/login", "/register", "/forgot-password", "/reset-password", "/mfa"];
 
 const PushSetup = () => {
   usePushNotifications();
@@ -57,6 +58,7 @@ const AnimatedRoutes = () => {
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/mfa" element={<Mfa />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </AnimatePresence>
