@@ -151,7 +151,7 @@ export default function Register() {
         </>
       }
     >
-      <ProviderSignIn returnTo={returnTo} />
+      <ProviderSignIn returnTo={returnTo} appleLabel="Continue with Apple" />
 
       {error && (
         <div className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm">

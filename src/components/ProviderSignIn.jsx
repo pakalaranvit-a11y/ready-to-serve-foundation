@@ -7,7 +7,7 @@ import { Capacitor } from "@capacitor/core";
 
 // Google and Apple sign-in both open a hosted page that the iOS app's web view cannot
 // finish, so they are offered on the website only.
-export default function ProviderSignIn({ returnTo = "/" }) {
+export default function ProviderSignIn({ returnTo = "/", appleLabel = "Sign in with Apple" }) {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
@@ -42,7 +42,7 @@ export default function ProviderSignIn({ returnTo = "/" }) {
         disabled={!!busy}
       >
         <AppleIcon className="w-5 h-5 mr-2" />
-        Sign in with Apple
+        {appleLabel}
       </Button>
 
       {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
