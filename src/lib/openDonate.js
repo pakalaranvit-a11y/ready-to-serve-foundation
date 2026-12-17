@@ -1,11 +1,17 @@
 // App Store (Guideline 3.2.1): inside the native app, donations must hand off to the
 // system browser. On the web, checkout stays inline.
-export const DONATE_URL = "https://ready-to-serve.base44.app/donate";
+export const DONATE_URL = "https://ready-to-serve-foundation.com/donate";
 
 export function isNativeApp() {
   if (typeof window === "undefined") return false;
   // Only our real native app — not WhatsApp/Instagram/Facebook in-app browsers.
-  return !!window.Capacitor?.isNativePlatform?.() || /ReadyToServeApp/.test(navigator.userAgent);
+  // Covers the Capacitor build, the Base44 mobile shell, and the app's own user agent.
+  return (
+    !!window.Capacitor?.isNativePlatform?.() ||
+    !!window.base44App?.platform ||
+    !!window.wixMobileNativeBridge ||
+    /ReadyToServeApp/.test(navigator.userAgent)
+  );
 }
 
 export function openDonate(e) {

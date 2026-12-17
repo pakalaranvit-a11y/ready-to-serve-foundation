@@ -1,5 +1,5 @@
 import React from "react";
-import { openDonate } from "@/lib/openDonate";
+import { openDonate, isNativeApp } from "@/lib/openDonate";
 import BackHeader from "@/components/charity/BackHeader";
 import WhereMoneyGoes from "@/components/charity/WhereMoneyGoes";
 import { CONFIG, fmt } from "@/lib/charityConfig";
@@ -19,7 +19,7 @@ export default function ImpactPage() {
               <button key={p.amount} type="button" className="impact-card" onClick={openDonate}>
                 <div className="impact-card__amt">₹{fmt(p.amount)}</div>
                 <div className="impact-card__lbl">{p.label}</div>
-                <div className="impact-card__cta">Give →</div>
+                <div className="impact-card__cta">{isNativeApp() ? "Open our website →" : "Give →"}</div>
               </button>
             ))}
           </div>
