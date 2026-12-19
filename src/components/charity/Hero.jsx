@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { Instagram, Facebook } from "lucide-react";
 import { CONFIG } from "@/lib/charityConfig";
 import DonateNowButton from "@/components/charity/DonateNowButton";
+import { isNativeApp } from "@/lib/openDonate";
 
 function AnimatedCounter({ target, duration = 1400 }) {
   const ref = useRef(null);
@@ -62,7 +63,9 @@ export default function Hero() {
           <a className="hero__quick-btn hero__quick-btn--ig" href={CONFIG.social?.instagram} target="_blank" rel="noopener">
             <Instagram size={16} /> Instagram
           </a>
-          <a className="hero__quick-btn" href="#donate">Pay by PhonePe / Google Pay / Paytm</a>
+          {!isNativeApp() && (
+            <a className="hero__quick-btn" href="#donate">Pay by PhonePe / Google Pay / Paytm</a>
+          )}
           {CONFIG.social?.facebook && (
             <a className="hero__quick-btn hero__quick-btn--fb" href={CONFIG.social.facebook} target="_blank" rel="noopener">
               <Facebook size={16} /> Facebook

@@ -1,5 +1,5 @@
 import React from "react";
-import { DONATE_URL, openDonate } from "@/lib/openDonate";
+import { DONATE_URL, openDonate, isNativeApp } from "@/lib/openDonate";
 import BackHeader from "@/components/charity/BackHeader";
 import { getGifts } from "@/lib/localGiving";
 import { fmt } from "@/lib/charityConfig";
@@ -29,7 +29,9 @@ export default function MyGiving() {
           gifts.map((g, i) => (
             <div key={i} className="copy-row" style={{ cursor: "default", marginBottom: ".5rem" }}>
               <span className="copy-row__value">₹{fmt(g.amount)}</span>
-              <span className="copy-row__label">{g.method} · {new Date(g.date).toLocaleDateString()}</span>
+              <span className="copy-row__label">
+                {isNativeApp() ? new Date(g.date).toLocaleDateString() : `${g.method} · ${new Date(g.date).toLocaleDateString()}`}
+              </span>
             </div>
           ))
         )}

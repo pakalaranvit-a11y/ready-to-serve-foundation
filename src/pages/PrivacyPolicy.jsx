@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { CONFIG } from "@/lib/charityConfig";
 import BackHeader from "@/components/charity/BackHeader";
+import { isNativeApp } from "@/lib/openDonate";
 
 export default function PrivacyPolicy() {
   return (
@@ -52,14 +53,23 @@ export default function PrivacyPolicy() {
           <h2 style={{ fontSize: "1.25rem", marginTop: "1.8rem", marginBottom: ".5rem" }}>
             Payments
           </h2>
-          <p>
-            In the iOS and Android apps, no payments are taken inside the app; donating opens our
-            website in your browser. Donations are made directly through UPI to the foundation's bank account
-            ({CONFIG.bank.bankName}, A/C ending{" "}
-            {CONFIG.bank.accountNumber.slice(-4)}). We do <strong>not</strong> collect, process,
-            or store any card numbers, bank credentials, or payment-card data within the App.
-            UPI transactions are handled entirely by your banking/UPI app and the NPCI network.
-          </p>
+          {isNativeApp() ? (
+            <p>
+              This app does not take payments and does not collect donations. Donating opens our
+              website in your browser, and the transaction is completed entirely outside the App.
+              We do <strong>not</strong> collect, process or store any payment credentials or
+              financial account details within the App.
+            </p>
+          ) : (
+            <p>
+              In the iOS and Android apps, no payments are taken inside the app; donating opens our
+              website in your browser. Donations are made directly through UPI to the foundation's bank account
+              ({CONFIG.bank.bankName}, A/C ending{" "}
+              {CONFIG.bank.accountNumber.slice(-4)}). We do <strong>not</strong> collect, process,
+              or store any card numbers, bank credentials, or payment-card data within the App.
+              UPI transactions are handled entirely by your banking/UPI app and the NPCI network.
+            </p>
+          )}
 
           <h2 style={{ fontSize: "1.25rem", marginTop: "1.8rem", marginBottom: ".5rem" }}>
             Data storage &amp; security
