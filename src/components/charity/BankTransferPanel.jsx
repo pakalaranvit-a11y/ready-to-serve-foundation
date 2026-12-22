@@ -102,7 +102,7 @@ export default function BankTransferPanel({ amount, donorName }) {
           {sent ? "✓ Details sent — thank you!" : sending ? "Sending…" : `Notify us about my ₹${fmt(amount || 0)} transfer`}
         </button>
         <p className="hint">
-          We verify every bank transfer manually before adding it to the donor wall. {CONFIG.taxExemption}
+          We verify every bank transfer manually before adding it to the donor wall.
         </p>
       </div>
     </div>

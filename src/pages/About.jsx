@@ -7,7 +7,6 @@ const ROWS = [
   ["Trust registration no.", CONFIG.societyRegNo],
   ["PAN", CONFIG.pan],
   ["CSR registration (MCA)", CONFIG.csrRegNo],
-  ["Tax exemption", CONFIG.regNo],
   ["Country of registration", "India (Telangana)"],
   ["Founded", String(CONFIG.foundedYear)],
   ["Address", CONFIG.location],
@@ -30,7 +29,6 @@ export default function About() {
             <React.Fragment key={k}><dt>{k}</dt><dd>{v}</dd></React.Fragment>
           ))}
         </dl>
-        <p className="hint">{CONFIG.taxExemption}</p>
       </main>
     </div>
   );

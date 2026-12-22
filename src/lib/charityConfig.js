@@ -5,7 +5,6 @@ export const CONFIG = {
   location: "Vanasthalipuram, Hyderabad, Telangana, India",
   phone: "8790815527",
   email: "",
-  regNo: "80G URN: AABTR1258HE2024-2025-2027",
   societyRegNo: "BK IV-192/2011",
   pan: "AABTR9121Q",
   csrRegNo: "CSR00024364",
@@ -18,7 +17,6 @@ export const CONFIG = {
     body: "You can contribute by donating at least 1 sq ft (or more) at ₹3,500 per sq ft. Together, we can construct a caring shelter for 300 people in need. Your small step can become a lifelong support for them.",
     cta: "Sponsor 1 sq ft",
   },
-  taxExemption: "Donations are eligible for tax exemption u/s 80G of the Income Tax Act, 1961.",
   upiId: "9701295527@ybl",
   upiPayeeName: "Ready To Serve Foundation",
   // Set to true once upiId above is a BUSINESS (merchant) UPI ID from PhonePe Business /

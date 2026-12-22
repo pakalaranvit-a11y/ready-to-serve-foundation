@@ -53,7 +53,6 @@ export default function Footer() {
           <p><a href={DONATE_URL} onClick={openDonate} className="link-strong">Donate →</a></p>
           {CONFIG.website && <p><a href={`https://${CONFIG.website}`} target="_blank" rel="noopener" className="link-strong">{CONFIG.website} ↗</a></p>}
           {CONFIG.societyRegNo && <p>Reg. No. {CONFIG.societyRegNo}</p>}
-          {CONFIG.regNo && <p>{CONFIG.regNo}</p>}
           <p className="footer__note">100% of your gift reaches the home.</p>
         </div>
       </div>

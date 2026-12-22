@@ -45,7 +45,7 @@ export default function PrivacyPolicy() {
           </h2>
           <ul style={{ paddingLeft: "1.2rem", marginBottom: "1rem" }}>
             <li>To display your name and message on the public donor wall (unless you choose to remain anonymous).</li>
-            <li>To issue donation receipts and 80G tax documents when requested.</li>
+            <li>To issue donation receipts when requested.</li>
             <li>To thank donors and, with your consent, share occasional updates about the home.</li>
             <li>To detect and prevent fraud or abuse.</li>
           </ul>
@@ -102,7 +102,7 @@ export default function PrivacyPolicy() {
             Contact us
           </h2>
           <p>
-            Questions about this policy or your data? Email or call us — see our{" "}
+            Questions about this policy or your data? Call us — see our{" "}
             <Link to="/support" className="link-strong">Support page</Link>. You can also reach
             us at <a href={`tel:${CONFIG.phone}`} className="link-strong">{CONFIG.phone}</a> or
             visit {CONFIG.location}.
