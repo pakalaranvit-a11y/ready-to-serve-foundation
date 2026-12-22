@@ -33,7 +33,7 @@ export default function Home() {
           {!isNativeApp() && <Donate />}
           <DonorWall />
           <Stories />
-          <NotableSupporters />
+          {!isNativeApp() && <NotableSupporters />}
           <Videos />
           <SocialLinks />
           <Location />

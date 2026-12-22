@@ -42,8 +42,8 @@ export default function Stories() {
             href="https://www.instagram.com/reel/DOu9LU0EqBx/"
           />
           <StoryCard
-            src="https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/fbd7abbf8_PHOTO-2026-07-18-13-10-22.jpg"
-            alt="Elderly residents and caretakers of the Ready To Serve Foundation standing together, a visitor being honoured with a pink shawl"
+            src="https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/b76aef8f7_PHOTO-2026-10-14-08-52-46.jpg"
+            alt="Elderly residents and caretakers of the Ready To Serve Foundation celebrating together"
             caption="Our residents, together as a family."
             href={CONFIG.instagramReel}
           />

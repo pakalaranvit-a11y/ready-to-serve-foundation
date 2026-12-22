@@ -7,7 +7,6 @@ import { Image } from "@/components/ui/image";
 const FLYER = "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/ef420f5be_IMG_5995.JPG";
 
 const GALLERY = [
-  { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/d9e52472d_IMG_5997.JPG", alt: "News coverage of Chiranjeevi's financial assistance to Ready To Serve Old Age Home" },
   { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/20f5562d4_IMG_5998.JPG", alt: "Chiranjeevi cutting a birthday cake with the elders of Ready To Serve Old Age Home" },
   { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/7d07498ef_IMG_5994.JPG", alt: "Chiranjeevi handing over a donation cheque to Ready To Serve Foundation" },
   { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/eb2e996dd_IMG_5992.JPG", alt: "Group photo with Chiranjeevi at the Ready To Serve Old Age Home" },
@@ -15,7 +14,6 @@ const GALLERY = [
   { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/7f8dee80a_IMG_5990.JPG", alt: "Celebration at the Ready To Serve Old Age Home with elders" },
   { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/5db42ad94_IMG_5989.JPG", alt: "Supporters honoured with shawls at the Ready To Serve Foundation event" },
   { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/fcbdd8d17_IMG_5988.JPG", alt: "Supporters of Ready To Serve Foundation" },
-  { src: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/6d6ff5b98_IMG_5987.JPG", alt: "Recognition at a Ready To Serve Foundation partner event" },
 ];
 
 const Name = ({ children }) => (

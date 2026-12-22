@@ -11,8 +11,8 @@ export const STORIES = [
     id: "family",
     title: "Our residents, together as a family",
     body: "Many of our elders arrived with no one to care for them. Here they live together as one family, looked after by our caretakers every day.",
-    image: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/fbd7abbf8_PHOTO-2026-07-18-13-10-22.jpg",
-    alt: "Residents and caretakers standing together, a visitor honoured with a shawl",
+    image: "https://media.base44.com/images/public/6a4bf7eda7bc99837f34a772/b76aef8f7_PHOTO-2026-10-14-08-52-46.jpg",
+    alt: "Residents and caretakers of the Ready To Serve Foundation celebrating together",
     link: "https://www.instagram.com/reel/DX4B9sgsQLS/",
   },
   {
