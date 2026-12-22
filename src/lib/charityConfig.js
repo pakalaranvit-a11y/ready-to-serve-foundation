@@ -6,7 +6,7 @@ export const CONFIG = {
   phone: "8790815527",
   email: "",
   regNo: "80G URN: AABTR1258HE2024-2025-2027",
-  societyRegNo: "46/IV/2011",
+  societyRegNo: "BK IV-192/2011",
   pan: "AABTR9121Q",
   csrRegNo: "CSR00024364",
   website: "www.readytoservefoundation.com",
