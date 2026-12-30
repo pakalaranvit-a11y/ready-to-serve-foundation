@@ -33,6 +33,11 @@
         "verified",
         "rejected"
       ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
       "default": "pending"
     }
   },
@@ -41,7 +46,11 @@
     "amount"
   ],
   "rls": {
-    "create": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
     "read": {
       "user_condition": {
         "role": "admin"
