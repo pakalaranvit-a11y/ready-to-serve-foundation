@@ -103,7 +103,8 @@ export default function Settings() {
               <div style={{ borderTop: "1px dashed var(--line)", paddingTop: "1.2rem", marginTop: "1.2rem" }}>
                 <h4 style={{ fontFamily: "var(--font-head)", marginBottom: ".4rem" }}>Danger zone</h4>
                 <p style={{ color: "var(--ink-soft)", fontSize: ".9rem", marginBottom: "1rem" }}>
-                  Permanently delete your account and remove your data from {CONFIG.orgName}. This action cannot be undone.
+                  Ask us to delete your account and your data from {CONFIG.orgName}. Your request is logged and an
+                  administrator completes the removal; once processed it cannot be undone.
                 </p>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
@@ -112,14 +113,15 @@ export default function Settings() {
                       className="btn"
                       style={{ background: "linear-gradient(135deg,#dc2626,#b91c1c)" }}
                     >
-                      Delete account
+                      Request account deletion
                     </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Delete account?</AlertDialogTitle>
+                      <AlertDialogTitle>Request account deletion?</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This permanently removes your account from {CONFIG.orgName}. This action cannot be undone.
+                        This sends a deletion request to {CONFIG.orgName} and ends your session. An administrator
+                        removes your account and data after the request is received.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -129,7 +131,7 @@ export default function Settings() {
                         disabled={deleting}
                         style={{ background: "hsl(var(--destructive))", color: "hsl(var(--destructive-foreground))" }}
                       >
-                        {deleting ? "Deleting…" : "Delete"}
+                        {deleting ? "Sending…" : "Send request"}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>

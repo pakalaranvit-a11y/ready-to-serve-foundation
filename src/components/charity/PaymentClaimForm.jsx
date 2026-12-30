@@ -19,12 +19,15 @@ export default function PaymentClaimForm({ amount, method }) {
     if (!amount || busy) return;
     setBusy(true);
     try {
-      await base44.entities.BankTransfer.create({
-        donor_name: anon ? "Anonymous" : (name.trim() || "Anonymous"),
+      const res = await base44.functions.invoke("submitBankTransfer", {
+        donor_name: name.trim(),
         amount,
         reference: ref.trim(),
-        message: `[${method}] ${msg.trim()}`.slice(0, 200),
+        message: msg.trim(),
+        method,
+        anonymous: anon,
       });
+      if (!res.data?.saved) throw new Error("not saved");
       addGift({ amount, method });
       setDone(true);
       toast({ title: "Thank you! 🙏", description: `We'll confirm your ₹${fmt(amount)} gift and add you to the donor wall.` });

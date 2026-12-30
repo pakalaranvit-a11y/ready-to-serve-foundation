@@ -38,12 +38,13 @@ export default function BankTransferPanel({ amount, donorName }) {
     if (!name.trim() || !amount) return;
     setSending(true);
     try {
-      await base44.entities.BankTransfer.create({
+      const res = await base44.functions.invoke("submitBankTransfer", {
         donor_name: name.trim(),
         amount,
         reference: reference.trim(),
         contact: contact.trim(),
       });
+      if (!res.data?.saved) throw new Error("not saved");
       setSent(true);
       toast({
         title: "Transfer details received 🙏",
