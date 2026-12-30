@@ -16,6 +16,10 @@
     "last_seen": {
       "type": "string",
       "format": "date-time"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Set when the device registered while signed in; empty for the usual signed-out donor"
     }
   },
   "required": [
