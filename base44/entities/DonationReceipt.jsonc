@@ -1,0 +1,81 @@
+{
+  "name": "DonationReceipt",
+  "type": "object",
+  "properties": {
+    "donation_id": {
+      "type": "string",
+      "description": "The public Donation record this payment reference belongs to"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "paypal",
+        "bank",
+        "upi",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "gray"
+      ],
+      "default": "paypal"
+    },
+    "transaction_id": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Payment provider reference. Admin-only, never shown publicly"
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "INR",
+        "USD"
+      ],
+      "enumColors": [
+        "green",
+        "blue"
+      ],
+      "default": "USD"
+    },
+    "received_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "note": {
+      "type": "string",
+      "default": "",
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "transaction_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

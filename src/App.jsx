@@ -27,6 +27,7 @@ import Register from "@/pages/Register";
 import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
 import Mfa from "@/pages/Mfa";
+import AdminDonations from "@/pages/AdminDonations";
 import { usePushNotifications } from "@/lib/usePushNotifications";
 
 const HIDE_TABS = ["/login", "/register", "/forgot-password", "/reset-password", "/mfa"];
@@ -54,6 +55,7 @@ const AnimatedRoutes = () => {
         <Route path="/my-giving" element={<PageTransition><MyGiving /></PageTransition>} />
         <Route path="/about" element={<PageTransition><About /></PageTransition>} />
         <Route path="/terms" element={<PageTransition><Terms /></PageTransition>} />
+        <Route path="/admin/donations" element={<PageTransition><AdminDonations /></PageTransition>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

@@ -2,7 +2,8 @@ import React, { useEffect } from "react";
 import { DONATE_URL, openDonate } from "@/lib/openDonate";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { CONFIG, fmt } from "@/lib/charityConfig";
+import { CONFIG } from "@/lib/charityConfig";
+import { money, splitTotals, shownDate } from "@/lib/donationMoney";
 
 export default function DonorWall() {
   const queryClient = useQueryClient();
@@ -23,7 +24,7 @@ export default function DonorWall() {
     };
   }, [queryClient]);
 
-  const total = donations.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+  const totals = splitTotals(donations);
 
   return (
     <section className="section" id="donors" style={{ background: "var(--cream-2)" }}>
@@ -38,9 +39,15 @@ export default function DonorWall() {
 
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginBottom: "1.6rem" }}>
           <div className="impact-card" style={{ flex: "1 1 220px" }} data-reveal="">
-            <div className="impact-card__amt">₹{fmt(total)}</div>
+            <div className="impact-card__amt">{money(totals.INR, "INR")}</div>
             <div className="impact-card__lbl">Raised on this wall</div>
           </div>
+          {totals.USD > 0 && (
+            <div className="impact-card" style={{ flex: "1 1 220px" }} data-reveal="">
+              <div className="impact-card__amt">{money(totals.USD, "USD")}</div>
+              <div className="impact-card__lbl">Raised in US dollars</div>
+            </div>
+          )}
           <div className="impact-card" style={{ flex: "1 1 220px" }} data-reveal="">
             <div className="impact-card__amt">{donations.length}</div>
             <div className="impact-card__lbl">Generous donors</div>
@@ -63,7 +70,7 @@ export default function DonorWall() {
                     {d.donor_name}
                   </div>
                   <div style={{ fontFamily: "var(--font-head)", fontSize: "1.6rem", fontWeight: 700, color: "var(--green-600)", margin: ".3rem 0" }}>
-                    ₹{fmt(d.amount)}
+                    {money(d.amount, d.currency)}
                   </div>
                   <div style={{ fontSize: ".78rem", fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ink-soft)" }}>
                     {d.frequency === "monthly" ? "Monthly giver" : "One-time gift"}
@@ -74,7 +81,7 @@ export default function DonorWall() {
                     </p>
                   )}
                   <div style={{ fontSize: ".75rem", color: "var(--ink-soft)", marginTop: ".6rem" }}>
-                    {new Date(d.created_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                    {shownDate(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                   </div>
                 </div>
               </figure>

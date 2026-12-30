@@ -137,6 +137,18 @@ export default function Settings() {
                   </AlertDialogContent>
                 </AlertDialog>
               </div>
+
+              {user.role === "admin" && (
+                <div style={{ borderTop: "1px dashed var(--line)", paddingTop: "1.2rem", marginTop: "1.2rem" }}>
+                  <h4 style={{ fontFamily: "var(--font-head)", marginBottom: ".4rem" }}>Admin</h4>
+                  <p style={{ color: "var(--ink-soft)", fontSize: ".9rem", marginBottom: "1rem" }}>
+                    Record money received outside the app, with its currency and the date it arrived.
+                  </p>
+                  <Link to="/admin/donations" className="btn btn--ghost btn--block">
+                    Record a donation
+                  </Link>
+                </div>
+              )}
             </div>
           ) : (
             <div className="card">

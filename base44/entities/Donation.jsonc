@@ -11,6 +11,24 @@
       "minimum": 1,
       "maximum": 10000000
     },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "INR",
+        "USD"
+      ],
+      "enumColors": [
+        "green",
+        "blue"
+      ],
+      "default": "INR",
+      "description": "Currency of this gift. Totals are never mixed across currencies."
+    },
+    "received_on": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the money actually arrived, not the day it was recorded"
+    },
     "frequency": {
       "type": "string",
       "enum": [
