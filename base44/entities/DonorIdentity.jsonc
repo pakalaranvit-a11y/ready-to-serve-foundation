@@ -1,0 +1,49 @@
+{
+  "name": "DonorIdentity",
+  "type": "object",
+  "properties": {
+    "real_name": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "donation_id": {
+      "type": "string",
+      "description": "The public Donation record this real name belongs to"
+    },
+    "contact": {
+      "type": "string",
+      "default": "",
+      "maxLength": 60
+    },
+    "note": {
+      "type": "string",
+      "default": "",
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "real_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

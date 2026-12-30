@@ -39,7 +39,23 @@
         "role": "admin"
       }
     },
-    "read": true,
+    "read": {
+      "$or": [
+        {
+          "data.is_anonymous": {
+            "$ne": true
+          }
+        },
+        {
+          "data.donor_name": "Anonymous"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
     "update": {
       "user_condition": {
         "role": "admin"
